@@ -37,7 +37,7 @@
 
 ## 이미지와 영상
 
-블렌더로 그린 정지 이미지 10장과 [15초 영상](renders/OrbitalElevator_Flythrough.mp4)입니다. 그림을 누르면 원본이 열립니다.
+블렌더로 그린 정지 이미지 10장과 [15초 영상](renders/OrbitalElevator_Flythrough.mp4?raw=true)입니다. 그림을 누르면 원본이 열리고, 영상은 내려받아 볼 수 있습니다.
 
 <p>
 <a href="renders/02_Poster.png"><img src="docs/render-02.jpg" width="32%" alt="세로 포스터"></a>
