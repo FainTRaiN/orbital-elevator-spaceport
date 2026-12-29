@@ -1,0 +1,102 @@
+[
+    {
+        "exp":  -0.2,
+        "res":  [
+                    2560,
+                    1440
+                ],
+        "cam":  "CAM_05_Pier",
+        "spp":  72,
+        "out":  "//renders/05_Pier.png"
+    },
+    {
+        "exp":  0,
+        "res":  [
+                    2560,
+                    1440
+                ],
+        "cam":  "CAM_01_Hero",
+        "spp":  80,
+        "out":  "//renders/01_Hero.png"
+    },
+    {
+        "exp":  0,
+        "res":  [
+                    2560,
+                    1440
+                ],
+        "cam":  "CAM_08_UnderTheRim",
+        "spp":  72,
+        "out":  "//renders/08_UnderTheRim.png"
+    },
+    {
+        "exp":  0,
+        "res":  [
+                    1728,
+                    2160
+                ],
+        "cam":  "CAM_02_Poster",
+        "spp":  80,
+        "out":  "//renders/02_Poster.png"
+    },
+    {
+        "exp":  0,
+        "res":  [
+                    2560,
+                    1440
+                ],
+        "cam":  "CAM_10_ShuttleGates",
+        "spp":  72,
+        "out":  "//renders/10_ShuttleGates.png"
+    },
+    {
+        "exp":  0,
+        "res":  [
+                    2560,
+                    1440
+                ],
+        "cam":  "CAM_09_ControlGallery",
+        "spp":  80,
+        "out":  "//renders/09_ControlGallery.png"
+    },
+    {
+        "exp":  0,
+        "res":  [
+                    2560,
+                    1440
+                ],
+        "cam":  "CAM_03_ThroughTheRing",
+        "spp":  72,
+        "out":  "//renders/03_ThroughTheRing.png"
+    },
+    {
+        "exp":  0,
+        "res":  [
+                    2560,
+                    1440
+                ],
+        "cam":  "CAM_04_Ascent",
+        "spp":  72,
+        "out":  "//renders/04_Ascent.png"
+    },
+    {
+        "exp":  0,
+        "res":  [
+                    2560,
+                    1440
+                ],
+        "cam":  "CAM_06_RingCity",
+        "spp":  72,
+        "out":  "//renders/06_RingCity.png"
+    },
+    {
+        "exp":  0,
+        "res":  [
+                    2560,
+                    1440
+                ],
+        "cam":  "CAM_07_Core",
+        "spp":  80,
+        "out":  "//renders/07_Core.png"
+    }
+]

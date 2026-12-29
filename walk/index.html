@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>제1우주공항 1인칭 탐사</title>
+  <link rel="icon" href="data:,">
+  <style>
+    :root { --ink: #e9f3fb; --dim: #9db4c6; --line: rgba(190, 225, 250, .22); --cy: #6fd0ff; --am: #ffbf72; --pane: rgba(8, 14, 22, .74); }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; background: #04070b; overflow: hidden; color: var(--ink); font-family: "Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans KR", system-ui, sans-serif; word-break: keep-all; }
+    #scene { display: block; width: 100vw; height: 100vh; outline: none; touch-action: none; }
+    button { font: inherit; color: inherit; }
+    :focus-visible { outline: 2px solid var(--cy); outline-offset: 3px; }
+    .hide { opacity: 0; visibility: hidden; pointer-events: none; }
+    #title { position: fixed; inset: 0; display: flex; flex-direction: column; justify-content: flex-end; padding: clamp(28px, 7vh, 88px) clamp(24px, 6vw, 104px); background: linear-gradient(8deg, rgba(3, 6, 10, .86), rgba(3, 6, 10, .30) 46%, transparent 70%); transition: opacity .9s, visibility .9s; }
+    #title .no { font: 600 15px/1 Bahnschrift, "Segoe UI", sans-serif; letter-spacing: .06em; color: var(--am); }
+    #title h1 { margin: 12px 0 10px; font-size: clamp(44px, 7.4vw, 104px); line-height: 1.04; font-weight: 800; letter-spacing: -.045em; }
+    #title p { margin: 0 0 30px; font-size: clamp(16px, 1.45vw, 21px); line-height: 1.6; color: #c9dae7; max-width: 34em; }
+    #go { align-self: flex-start; min-width: 216px; padding: 17px 34px; border: 0; border-radius: 3px; background: var(--ink); color: #06121c; font-size: 18px; font-weight: 700; cursor: pointer; transition: background .2s, transform .2s; }
+    #go:hover:not(:disabled) { background: #fff; transform: translateY(-2px); }
+    #go:disabled { background: rgba(233, 243, 251, .16); color: var(--dim); cursor: default; }
+    #bar { width: 216px; height: 2px; margin-top: 12px; background: var(--line); } #bar i { display: block; height: 100%; width: 0; background: var(--cy); }
+    #how { display: flex; flex-wrap: wrap; gap: 10px 26px; margin-top: 30px; font-size: 15px; color: var(--dim); } #how b { color: var(--ink); font-weight: 700; margin-right: 8px; }
+    #src { margin-top: 18px; font-size: 13px; color: var(--dim); }
+    #place { position: fixed; left: clamp(24px, 4vw, 64px); top: clamp(24px, 6vh, 64px); transition: opacity 1s, visibility 1s; text-shadow: 0 2px 22px rgba(0, 0, 0, .8); } #place h2 { margin: 0; font-size: clamp(26px, 3vw, 44px); letter-spacing: -.035em; } #place span { display: block; margin-top: 6px; font-size: 16px; color: #d3e2ee; }
+    #dot { position: fixed; left: 50%; top: 50%; width: 5px; height: 5px; margin: -2.5px; border-radius: 50%; background: rgba(255, 255, 255, .8); box-shadow: 0 0 5px rgba(0, 0, 0, .7); }
+    #ask { position: fixed; left: 50%; bottom: 12vh; transform: translateX(-50%); display: flex; align-items: center; gap: 12px; padding: 12px 20px 12px 13px; background: var(--pane); border: 1px solid var(--line); border-radius: 4px; font-size: 17px; font-weight: 600; transition: opacity .25s, visibility .25s; white-space: nowrap; cursor: pointer; }
+    kbd { font: 700 14px/1 Bahnschrift, "Segoe UI", sans-serif; min-width: 29px; padding: 8px 9px; text-align: center; border-radius: 3px; background: var(--ink); color: #06121c; }
+    #card { position: fixed; right: clamp(20px, 4vw, 64px); bottom: 12vh; width: min(390px, 80vw); padding: 20px 22px; background: var(--pane); border-radius: 4px; transition: opacity .5s, visibility .5s; } #card h3 { margin: 0 0 7px; font-size: 19px; letter-spacing: -.02em; color: var(--am); } #card p { margin: 0; font-size: 15.5px; line-height: 1.65; color: #dce8f1; }
+    #hint { position: fixed; left: 50%; bottom: 26px; transform: translateX(-50%); font-size: 14px; color: #c3d3df; text-shadow: 0 1px 6px #000; transition: opacity .6s, visibility .6s; white-space: nowrap; }
+    #map { position: fixed; inset: 0; display: grid; place-items: center; background: rgba(2, 5, 9, .58); transition: opacity .25s, visibility .25s; } #map > div { width: min(620px, 92vw); max-height: 92vh; overflow: auto; padding: 28px; background: rgba(8, 14, 22, .93); border-radius: 6px; } #map h2 { margin: 0 0 4px; font-size: 25px; letter-spacing: -.03em; } #map .s { margin: 0 0 16px; color: var(--dim); font-size: 15px; }
+    #list { display: grid; } #list button { display: grid; grid-template-columns: 42px 1fr auto; align-items: center; gap: 6px; padding: 13px 12px; border: 0; border-top: 1px solid var(--line); background: none; text-align: left; cursor: pointer; } #list button:hover:not(:disabled), #list button:focus-visible { background: rgba(111, 208, 255, .13); } #list button:disabled { cursor: default; opacity: .5; }
+    #list i { font: 700 18px Bahnschrift, "Segoe UI", sans-serif; color: var(--cy); } #list strong { display: block; font-size: 17.5px; } #list small { font-size: 14px; color: var(--dim); } #list em { font-style: normal; font-size: 14px; color: var(--am); }
+    #fade { position: fixed; inset: 0; background: #020406; pointer-events: none; opacity: 1; transition: opacity .6s; }
+    @media (prefers-reduced-motion: reduce) { * { transition-duration: .01s !important; } }
+  </style>
+</head>
+<body>
+  <canvas id="scene" tabindex="0" aria-label="우주공항 1인칭 화면"></canvas>
+  <div id="fade"></div>
+  <div id="dot" class="hide"></div>
+  <div id="place" class="hide"><h2></h2><span></span></div>
+  <div id="card" class="hide"><h3></h3><p></p></div>
+  <div id="ask" class="hide" role="button"><kbd>E</kbd><span></span></div>
+  <div id="hint" class="hide"></div>
+  <section id="title">
+    <div class="no">ORBITAL ELEVATOR 01</div>
+    <h1>제1우주공항</h1>
+    <p>지상에서 35,786 km. 승강차가 막 도착했습니다. 문이 열리면 걸어 나와 역을 둘러보세요.</p>
+    <button id="go" disabled>역을 불러오는 중</button>
+    <div id="bar"><i></i></div>
+    <div id="how"><span><b>W A S D</b>걷기</span><span><b>마우스</b>둘러보기</span><span><b>Shift</b>달리기</span><span><b>E</b>캡슐 이용</span><span><b>M</b>빠른 이동</span><span><b>N</b>소리</span><span><b>F</b>전체 화면</span></div>
+    <div id="src">지구 사진 NASA · 은하수 NASA SVS, ESA/Gaia/DPAC · 별 목록 HYG Database, CC BY-SA 4.0</div>
+  </section>
+  <section id="map" class="hide" role="dialog" aria-modal="true"><div><h2></h2><p class="s"></p><div id="list"></div></div></section>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
