@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>제1우주공항 1인칭 탐사</title>
+  <link rel="icon" href="data:,">
+  <style>:root{--ink:#e9f3fb;--dim:#9db4c6;--line:#bee1fa38;--cy:#6fd0ff;--am:#ffbf72;--pane:#080e16bd}*{box-sizing:border-box}html,body{height:100%;color:var(--ink);word-break:keep-all;background:#04070b;margin:0;font-family:Malgun Gothic,Apple SD Gothic Neo,Noto Sans KR,system-ui,sans-serif;overflow:hidden}#scene{touch-action:none;outline:none;width:100vw;height:100vh;display:block}button{font:inherit;color:inherit}:focus-visible{outline:2px solid var(--cy);outline-offset:3px}.hide{opacity:0;visibility:hidden;pointer-events:none}#title{background:linear-gradient(8deg,#03060adb,#03060a4d 46%,#0000 70%);flex-direction:column;justify-content:flex-end;padding:clamp(28px,7vh,88px) clamp(24px,6vw,104px);transition:opacity .9s,visibility .9s;display:flex;position:fixed;inset:0}#title .no{letter-spacing:.06em;color:var(--am);font:600 15px/1 Bahnschrift,Segoe UI,sans-serif}#title h1{letter-spacing:-.045em;margin:12px 0 10px;font-size:clamp(44px,7.4vw,104px);font-weight:800;line-height:1.04}#title p{color:#c9dae7;max-width:34em;margin:0 0 30px;font-size:clamp(16px,1.45vw,21px);line-height:1.6}#go{background:var(--ink);color:#06121c;cursor:pointer;border:0;border-radius:3px;align-self:flex-start;min-width:216px;padding:17px 34px;font-size:18px;font-weight:700;transition:background .2s,transform .2s}#go:hover:not(:disabled){background:#fff;transform:translateY(-2px)}#go:disabled{color:var(--dim);cursor:default;background:#e9f3fb29}#bar{background:var(--line);width:216px;height:2px;margin-top:12px}#bar i{background:var(--cy);width:0;height:100%;display:block}#how{color:var(--dim);flex-wrap:wrap;gap:10px 26px;margin-top:30px;font-size:15px;display:flex}#how b{color:var(--ink);margin-right:8px;font-weight:700}#src{color:var(--dim);margin-top:18px;font-size:13px}#place{text-shadow:0 2px 22px #000c;transition:opacity 1s,visibility 1s;position:fixed;top:clamp(24px,6vh,64px);left:clamp(24px,4vw,64px)}#place h2{letter-spacing:-.035em;margin:0;font-size:clamp(26px,3vw,44px)}#place span{color:#d3e2ee;margin-top:6px;font-size:16px;display:block}#dot{background:#fffc;border-radius:50%;width:5px;height:5px;margin:-2.5px;position:fixed;top:50%;left:50%;box-shadow:0 0 5px #000000b3}#ask{background:var(--pane);border:1px solid var(--line);white-space:nowrap;cursor:pointer;border-radius:4px;align-items:center;gap:12px;padding:12px 20px 12px 13px;font-size:17px;font-weight:600;transition:opacity .25s,visibility .25s;display:flex;position:fixed;bottom:12vh;left:50%;transform:translate(-50%)}kbd{text-align:center;background:var(--ink);color:#06121c;border-radius:3px;min-width:29px;padding:8px 9px;font:700 14px/1 Bahnschrift,Segoe UI,sans-serif}#card{background:var(--pane);border-radius:4px;width:min(390px,80vw);padding:20px 22px;transition:opacity .5s,visibility .5s;position:fixed;bottom:12vh;right:clamp(20px,4vw,64px)}#card h3{letter-spacing:-.02em;color:var(--am);margin:0 0 7px;font-size:19px}#card p{color:#dce8f1;margin:0;font-size:15.5px;line-height:1.65}#hint{color:#c3d3df;text-shadow:0 1px 6px #000;white-space:nowrap;font-size:14px;transition:opacity .6s,visibility .6s;position:fixed;bottom:26px;left:50%;transform:translate(-50%)}#map{background:#02050994;place-items:center;transition:opacity .25s,visibility .25s;display:grid;position:fixed;inset:0}#map>div{background:#080e16ed;border-radius:6px;width:min(620px,92vw);max-height:92vh;padding:28px;overflow:auto}#map h2{letter-spacing:-.03em;margin:0 0 4px;font-size:25px}#map .s{color:var(--dim);margin:0 0 16px;font-size:15px}#list{display:grid}#list button{border:0;border-top:1px solid var(--line);text-align:left;cursor:pointer;background:0 0;grid-template-columns:42px 1fr auto;align-items:center;gap:6px;padding:13px 12px;display:grid}#list button:hover:not(:disabled),#list button:focus-visible{background:#6fd0ff21}#list button:disabled{cursor:default;opacity:.5}#list i{color:var(--cy);font:700 18px Bahnschrift,Segoe UI,sans-serif}#list strong{font-size:17.5px;display:block}#list small{color:var(--dim);font-size:14px}#list em{color:var(--am);font-size:14px;font-style:normal}#fade{pointer-events:none;opacity:1;background:#020406;transition:opacity .6s;position:fixed;inset:0}@media (prefers-reduced-motion:reduce){*{transition-duration:10ms!important}}</style>
+  <script type="module" crossorigin src="./assets/index-BEZNO_JO.js"></script>
+</head>
+<body>
+  <canvas id="scene" tabindex="0" aria-label="우주공항 1인칭 화면"></canvas>
+  <div id="fade"></div>
+  <div id="dot" class="hide"></div>
+  <div id="place" class="hide"><h2></h2><span></span></div>
+  <div id="card" class="hide"><h3></h3><p></p></div>
+  <div id="ask" class="hide" role="button"><kbd>E</kbd><span></span></div>
+  <div id="hint" class="hide"></div>
+  <section id="title">
+    <div class="no">ORBITAL ELEVATOR 01</div>
+    <h1>제1우주공항</h1>
+    <p>지상에서 35,786 km. 승강차가 막 도착했습니다. 문이 열리면 걸어 나와 역을 둘러보세요.</p>
+    <button id="go" disabled>역을 불러오는 중</button>
+    <div id="bar"><i></i></div>
+    <div id="how"><span><b>W A S D</b>걷기</span><span><b>마우스</b>둘러보기</span><span><b>Shift</b>달리기</span><span><b>E</b>캡슐 이용</span><span><b>M</b>빠른 이동</span><span><b>N</b>소리</span><span><b>F</b>전체 화면</span></div>
+    <div id="src">지구 사진 NASA · 은하수 NASA SVS, ESA/Gaia/DPAC · 별 목록 HYG Database, CC BY-SA 4.0</div>
+  </section>
+  <section id="map" class="hide" role="dialog" aria-modal="true"><div><h2></h2><p class="s"></p><div id="list"></div></div></section>
+</body>
+</html>
